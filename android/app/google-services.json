@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "284717288877",
+    "project_id": "fir-flutter-project-d5df0",
+    "storage_bucket": "fir-flutter-project-d5df0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:284717288877:android:e653e486702e7ddf7fa524",
+        "android_client_info": {
+          "package_name": "com.example.pertemuan_12"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOJYDFABHO4J6KzwC9XTynJXJVZIkko0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:284717288877:android:28189617f0b041e17fa524",
+        "android_client_info": {
+          "package_name": "com.example.warung_kita"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOJYDFABHO4J6KzwC9XTynJXJVZIkko0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
