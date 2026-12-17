@@ -1,30 +1,48 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
+import 'package:pertemuan_12/app_state.dart';
 import 'package:pertemuan_12/main.dart';
 
+class _FakeApplicationState extends ChangeNotifier implements ApplicationState {
+  @override
+  bool get loggedIn => false;
+
+  @override
+  bool get enableFreeSwag => false;
+
+  @override
+  String get eventDate => 'October 18, 2022';
+
+  @override
+  String get callToAction =>
+      'Join us for a day full of Firebase Workshops and Pizza!';
+
+  @override
+  int get attendees => 0;
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Basic rendering smoke test', (WidgetTester tester) async {
+    GoogleFonts.config.allowRuntimeFetching = false;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ApplicationState>.value(
+        value: _FakeApplicationState(),
+        child: const App(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Firebase Meetup'), findsOneWidget);
+    expect(find.text('RSVP'), findsOneWidget);
   });
 }
